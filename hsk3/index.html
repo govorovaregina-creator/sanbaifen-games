@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANBAIFEN • HSK 3 • Тесты</title>
+<style>body{margin:0;background:#FBF4E6;color:#2F1A0B;font-family:'PT Serif',Georgia,serif}.w{max-width:720px;margin:0 auto;padding:20px 14px}
+.b{letter-spacing:.35em;font-size:12px;color:#8A7560;text-align:center}h1{text-align:center;color:#361E0F}
+a.c{display:block;background:#FFF9EE;border:1px solid #D9BF98;border-radius:16px;padding:14px 16px;margin:10px 0;color:#2F1A0B;text-decoration:none}
+a.c b{color:#B04C28}.zh{font-family:'KaiTi','Kaiti SC','STKaiti','Noto Serif CJK SC',serif;color:#4D5033}.r{float:right;color:#7C2A12;font-weight:700}</style></head>
+<body><div class="w"><div class="b">SANBAIFEN</div><h1>HSK 3 • тесты</h1>
+<div id="list"></div></div>
+<script>
+const T=[['lesson01','Тест урока 1','我们去机场接你们']];
+document.getElementById('list').innerHTML=T.map(([id,t,zh])=>{let r='';try{const x=JSON.parse(localStorage.getItem('sbf_hsk3_'+id));if(x)r=`<span class="r">${x.total}/300</span>`}catch(e){}
+return `<a class="c" href="test.html?t=${id}">${r}<b>${t}</b> <span class="zh">${zh}</span><br><small>40 заданий • 300 баллов • порог 180</small></a>`}).join('');
+</script></body></html>
