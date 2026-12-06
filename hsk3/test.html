@@ -140,7 +140,7 @@ function itemHTML(it, p) {
   if (it.type === 'pic') h += `<span class="num">${n}.</span> Выберите картинку:<div class="opts">${p.pics.map(x => `<button class="opt letter${sel(x.let)}" data-n="${n}" data-v="${x.let}">${x.let}</button>`).join('')}</div>`;
   else if (it.type === 'choice') h += `${it.q ? `<div class="q"><span class="num">${n}.</span>${esc(it.q)}</div>` : `<span class="num">${n}.</span>`}<div class="opts">${it.opts.map(o => `<button class="opt${sel(o.let)}" data-n="${n}" data-v="${o.let}"><b>${o.let}</b>${esc(o.zh)}</button>`).join('')}</div>`;
   else if (it.type === 'bank') h += `<div class="q"><span class="num">${n}.</span>${blank(it.q)}</div>${it.q2 ? `<div class="q" style="padding-left:34px">${blank(it.q2)}</div>` : ''}<div class="opts">${p.bank.map(o => `<button class="opt letter${sel(o.let)}" data-n="${n}" data-v="${o.let}">${o.let}</button>`).join('')}</div>`;
-  else if (it.type === 'char') { const [a, b] = it.q.split('（）'); h += `<div class="q"><span class="num">${n}.</span>${esc(a)}（<input class="char" maxlength="2" data-n="${n}" value="${esc(S.ans[n] || '')}" autocomplete="off">）${esc(b)}</div><div class="ru">${esc(it.ru)}</div>`; }
+  else if (it.type === 'char') { const [a, b] = it.q.split('（）'); h += `<div class="q"><span class="num">${n}.</span>${esc(a)}（<input class="char" maxlength="2" data-n="${n}" value="${esc(S.ans[n] || '')}" autocomplete="off">）${esc(b)}</div>`; }
   else if (it.type === 'sent') h += `<div class="sent"><img src="${it.img}" alt="картинка ${n}" loading="lazy"><div><span class="num">${n}.</span><span class="word">${esc(it.word)}</span><textarea data-n="${n}" placeholder="Напишите предложение со словом «${esc(it.word)}»">${esc(S.ans[n] || '')}</textarea></div></div>`;
   return h + '</div>';
 }
