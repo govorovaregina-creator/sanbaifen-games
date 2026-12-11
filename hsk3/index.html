@@ -8,7 +8,7 @@ a.c b{color:#B04C28}.zh{font-family:'KaiTi','Kaiti SC','STKaiti','Noto Serif CJK
 <body><div class="w"><div class="b">SANBAIFEN</div><h1>HSK 3 • тесты</h1>
 <div id="list"></div></div>
 <script>
-const T=[['lesson01','Тест урока 1','我们去机场接你们'],['lesson02','Тест урока 2','你们想吃什么就点什么'],['lesson03','Тест урока 3','这个小区挺好的'],['lesson04','Тест урока 4','这家宾馆跟别的都不一样'],['lesson05','Тест урока 5','这样的照片才好看'],['lesson06','Тест урока 6','高铁上还可以点外卖'],['lesson07','Тест урока 7','那条裙子比短裤更好看'],['lesson08','Тест урока 8','今天我出院了'],['lesson09','Тест урока 9','打不好没关系'],['lesson10','Тест урока 10','你明天再把书还给我']];
+const T=[['lesson01','Тест урока 1','我们去机场接你们'],['lesson02','Тест урока 2','你们想吃什么就点什么'],['lesson03','Тест урока 3','这个小区挺好的'],['lesson04','Тест урока 4','这家宾馆跟别的都不一样'],['lesson05','Тест урока 5','这样的照片才好看'],['lesson06','Тест урока 6','高铁上还可以点外卖'],['lesson07','Тест урока 7','那条裙子比短裤更好看'],['lesson08','Тест урока 8','今天我出院了'],['lesson09','Тест урока 9','打不好没关系'],['lesson10','Тест урока 10','你明天再把书还给我'],['lesson11','Тест урока 11','看来我没办法解决这个问题']];
 document.getElementById('list').innerHTML=T.map(([id,t,zh])=>{let r='';try{const x=JSON.parse(localStorage.getItem('sbf_hsk3_'+id));if(x)r=`<span class="r">${x.total}/300</span>`}catch(e){}
 return `<a class="c" href="test.html?t=${id}">${r}<b>${t}</b> <span class="zh">${zh}</span><br><small>40 заданий • 300 баллов • порог 180</small></a>`}).join('');
 </script></body></html>
