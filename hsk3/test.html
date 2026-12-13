@@ -88,12 +88,17 @@ fetch(`data/${TID}.json`).then(r => r.json()).then(d => { D = d; document.title 
     if (/^\d$/.test(dm[1])) { S.sec = +dm[1] - 1; next(); } else if (dm[1] === 'self') selfCheck(); else results(); })
   .catch(() => app.innerHTML = '<div class="brand">SANBAIFEN</div><p class="sub">Не удалось загрузить тест.</p>');
 
+function selfNote() {
+  const rng = t => { const ns = allItems().filter(it => it.type === t).map(it => it.n); return ns.length ? (ns.length > 1 ? `${Math.min(...ns)}–${Math.max(...ns)}` : `${ns[0]}`) : ''; };
+  const c = rng('char'), s = rng('sent');
+  return (c ? `Письмо ${c} и всё остальное проверяется автоматически` : 'Все задания проверяются автоматически') + (s ? `; предложения ${s} вы оцените сами по образцу (0/1/2).` : '.');
+}
 function start() {
   const secs = D.sections.map(s => `<li><b>${esc(s.name)}</b> <span class="zh">${esc(s.zh)}</span> — ${items(s).length} заданий, ${s.minutes} мин</li>`).join('');
   app.innerHTML = `<div class="brand">SANBAIFEN • ${esc(D.level)}</div><h1>${esc(D.title)} <span class="zh">${esc(D.title_zh || '')}</span></h1>
   <div class="card"><p>${esc(D.note || '')}</p><ul>${secs}</ul>
   <p class="instr">Записи звучат дважды (повтор уже внутри записи) — запустить запись можно один раз, как на экзамене. На каждый раздел — свой таймер; когда время выйдет, тест сам перейдёт к следующему разделу. Вернуться к прошлому разделу нельзя.</p>
-  <p class="instr">Письмо 31–35 и всё остальное проверяется автоматически; предложения 36–40 вы оцените сами по образцу (0/1/2).</p>
+  <p class="instr">${selfNote()}</p>
   <p><label>Имя (для результата): <input id="nm" style="font-size:17px;padding:6px;border:1px solid var(--line);border-radius:8px"></label></p>
   <p style="text-align:center"><button class="btn" id="go">Начать тест</button></p></div>`;
   $('#go').onclick = () => { S.name = $('#nm').value.trim(); next(); };
