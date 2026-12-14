@@ -20,27 +20,27 @@
      "pics": [
       {
        "let": "A",
-       "src": "img/final2/pa.jpg"
-      },
-      {
-       "let": "B",
        "src": "img/final2/pb.jpg"
       },
       {
-       "let": "C",
-       "src": "img/final2/pc.jpg"
-      },
-      {
-       "let": "D",
-       "src": "img/final2/pd.jpg"
-      },
-      {
-       "let": "E",
+       "let": "B",
        "src": "img/final2/pe.jpg"
       },
       {
-       "let": "F",
+       "let": "C",
+       "src": "img/final2/pd.jpg"
+      },
+      {
+       "let": "D",
+       "src": "img/final2/pc.jpg"
+      },
+      {
+       "let": "E",
        "src": "img/final2/pf.jpg"
+      },
+      {
+       "let": "F",
+       "src": "img/final2/pa.jpg"
       }
      ],
      "groups": [
@@ -50,7 +50,7 @@
         {
          "n": 1,
          "type": "pic",
-         "ans": "A"
+         "ans": "F"
         }
        ]
       },
@@ -60,7 +60,7 @@
         {
          "n": 2,
          "type": "pic",
-         "ans": "B"
+         "ans": "A"
         }
        ]
       },
@@ -70,7 +70,7 @@
         {
          "n": 3,
          "type": "pic",
-         "ans": "C"
+         "ans": "D"
         }
        ]
       },
@@ -80,7 +80,7 @@
         {
          "n": 4,
          "type": "pic",
-         "ans": "D"
+         "ans": "C"
         }
        ]
       },
@@ -90,7 +90,7 @@
         {
          "n": 5,
          "type": "pic",
-         "ans": "E"
+         "ans": "B"
         }
        ]
       }
